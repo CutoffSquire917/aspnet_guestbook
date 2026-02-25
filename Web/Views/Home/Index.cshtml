@@ -1,0 +1,73 @@
+﻿@model aspnet_guestbook.Web.ViewModels.MessageViewModel
+@{
+    ViewData["Title"] = "Home";
+
+    var Messages = ViewBag.Messages as aspnet_guestbook.Application.Common.PagedResult<aspnet_guestbook.Domain.Entities.Message>;
+    var User = ViewBag.User;
+}
+
+<section class="page-container chat-container">
+    <div class="chat">
+        @foreach(var message in Messages.Items)
+        {
+            @if(message.AccountId == User?.Id)
+            {
+                <div class="message user--message">
+                    <div class="content-container" style="background-color: @aspnet_guestbook.Application.Common.ColorPicker.GetColor(message.Account.ColorNumber)">
+                        @message.Text
+                        <span class="message__date">@message.CreatedAt.ToString("HH:mm")</span>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="message">
+
+                    <div class="user-container" style="background-color: @aspnet_guestbook.Application.Common.ColorPicker.GetColor(message.Account.ColorNumber)">
+                        <div class="avatar-container">
+                            @{
+                                if(message.Account?.AvatarPath != null)
+                                {
+                                    <img src="@Url.Content($"~/uploads/avatars/{message.Account.AvatarPath}")" alt="icon_of_@message.Account.Username" />
+                                }
+                            }
+                        </div>
+                        <h3>@message.Account?.Username</h3>
+                        <h3>@message.Account?.Email</h3>
+                    </div>
+                    <div class="icon-container">
+                        @{
+                            if(message.Account?.AvatarPath != null)
+                            {
+                                <img src="@Url.Content($"~/uploads/avatars/{message.Account.AvatarPath}")" alt="icon_of_@message.Account.Username" />
+                            }
+                        }
+                    </div>
+                    <div class="content-container" style="background-color: @aspnet_guestbook.Application.Common.ColorPicker.GetColor(message.Account.ColorNumber)">
+                        @message.Text
+                        <span class="message__date">@message.CreatedAt.ToString("HH:mm")</span>
+                    </div>
+
+                </div>
+            }
+        }
+    </div>
+    <form asp-action="Create" class=@(User == null ? "deactivated" : "")>
+
+        <div class="form-group">
+            <span asp-validation-for="Text" class="error-text"></span>
+            <textarea asp-for="Text" class="form-control"></textarea>
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Send" class="btn" />
+        </div>
+
+    </form>
+</section>
+
+<script>
+    const chat = document.querySelector('.chat');
+
+    chat.scrollTop = chat.scrollHeight;
+</script>

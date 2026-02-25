@@ -1,0 +1,41 @@
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+}
+
+form textarea {
+    resize: vertical;
+    scrollbar-width: none;
+    min-height: 5rem;
+    transition: none;
+}
+
+form select option:checked {
+    color: var(--neutral-color);
+}
+
+form .selected-container input {
+    cursor: pointer;
+    transition: .3s;
+}
+form .selected-container input:hover {
+    background-color: var(--error-color);
+}
+
+form .error-text {
+    color: var(--error-color);
+}
+
+form .lnk-back {
+    display: inline-block;
+    margin: 1vw;
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--main-color);
+}
+
+form .lnk-back:hover {
+    text-decoration: none;
+}

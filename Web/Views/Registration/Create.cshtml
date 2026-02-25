@@ -1,0 +1,56 @@
+﻿@model aspnet_guestbook.Web.ViewModels.RegistrationViewModel
+@{
+    ViewData["Title"] = "Registration";
+}
+
+<section class="page-container">
+    <form asp-action="Create" enctype="multipart/form-data">
+        
+        @* Username *@
+        <div class="form-group">
+            <label asp-for="Username" class="control-label"></label>
+            <input asp-for="Username" class="form-control" />
+            <span asp-validation-for="Username" class="error-text"></span>
+        </div>
+        @* Email *@
+        <div class="form-group">
+            <label asp-for="Email" class="control-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="error-text"></span>
+        </div>
+        @* Password *@
+        <div class="form-group">
+            <label asp-for="Password" class="control-label"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="error-text"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="ConfirmPassword" class="control-label"></label>
+            <input asp-for="ConfirmPassword" class="form-control" />
+            <span asp-validation-for="ConfirmPassword" class="error-text"></span>
+        </div>
+        @* Avatar *@
+        <div class="form-group">
+            <label asp-for="ImageFile" class="control-label"></label>
+            <input asp-for="ImageFile" type="file" class="form-control" />
+            <span asp-validation-for="ImageFile" class="error-text"></span>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="error-text"></div>
+
+        <div class="form-group">
+            <input type="submit" value="Registration" class="btn" />
+        </div>
+        <a class="lnk-back" asp-controller="Login" asp-action="Create">Already have an account? <span class="lnk">Login</span></a>
+
+    </form>
+    
+</section>
+
+<script src="~/js/pages/manage.js"></script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

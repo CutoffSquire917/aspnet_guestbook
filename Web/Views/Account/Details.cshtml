@@ -1,0 +1,15 @@
+﻿@model aspnet_guestbook.Domain.Entities.Account
+@{
+    ViewData["Title"] = "Account";
+}
+
+<section class="page-container">
+    <h2>@Model.Username</h2>
+    <h2>@Model.Email</h2>
+    <h2>@Model.CreatedAt.ToString("dd.MM.yyyy")</h2>
+
+    @using(Html.BeginForm("Logout", "Account", FormMethod.Get, new { @class = "inline" }))
+    {
+        <button type="submit" class="btn btn-logout">Logout</button>
+    }
+</section>

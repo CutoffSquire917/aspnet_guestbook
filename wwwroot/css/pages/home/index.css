@@ -1,0 +1,103 @@
+﻿
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+}
+
+.chat {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+}
+
+.chat .message {
+    display: inline-flex;
+    align-self: flex-start;
+    position: relative;
+    width: auto;
+    max-width: 60%;
+    cursor: pointer;
+}
+
+.chat .message.user--message {
+    align-self: flex-end;
+    cursor: default;
+}
+
+.chat .message:hover .user-container {
+    display: block;
+}
+.chat .message:hover .content-container {
+    border-radius: 0;
+    border-bottom-left-radius: 20px;
+}
+
+.chat .message .user-container {
+    aspect-ratio: 3 / 4;
+    display: none;
+    position: absolute;
+    z-index: 5;
+    bottom: 0;
+    left: 100%;
+    overflow: hidden;
+    padding: 1rem;
+    background-color: #6b6b6b;
+    cursor: default;
+    border-radius: 20px;
+    border-bottom-left-radius: 0;
+    font-size: 1.2rem;
+}
+
+.chat .message .user-container .avatar-container {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    width: calc(100% + 2rem);
+    margin: -1rem -1rem 0 -1rem;
+    background-color: var(--neutral-color);
+}
+
+.chat .message .user-container .avatar-container img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+.chat .message .icon-container {
+    display: inline;
+    overflow: hidden;
+    width: 5vh;
+    height: 5vh;
+    margin-right: .5vh;
+    background-color: var(--neutral-color);
+    border-radius: 50%;
+}
+
+.chat .message .icon-container img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+.chat .message .content-container {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: .5vh .8vw;
+    background-color: #6b6b6b;
+    border-radius: 20px;
+    border-top-left-radius: 0;
+    color: var(--neutral-color);
+}
+
+.chat .message.user--message  .content-container {
+    border-radius: 20px;
+    border-bottom-right-radius: 0;
+}
+
+.chat .message .content-container .message__date {
+    justify-self: right;
+    font-size: 1rem;
+}
+
