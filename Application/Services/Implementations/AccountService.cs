@@ -2,6 +2,7 @@
 using aspnet_guestbook.Application.Services.Interfaces;
 using aspnet_guestbook.Domain.Entities;
 using aspnet_guestbook.Infrastructure.Repositories.Interfaces;
+using aspnet_guestbook.Infrastructure.Security.Interfaces;
 using Microsoft.Data.SqlClient;
 
 namespace aspnet_guestbook.Application.Services.Implementations
@@ -9,10 +10,12 @@ namespace aspnet_guestbook.Application.Services.Implementations
 	public class AccountService : IAccountService
 	{
 		private readonly IAccount _accountRepository;
+		private readonly IPasswordHasher _hasher;
 
-		public AccountService ( IAccount accountRepository )
+		public AccountService ( IAccount accountRepository, IPasswordHasher hasher )
 		{
 			_accountRepository = accountRepository;
+			_hasher = hasher;
 		}
 
 		public async Task<Result> Login ( string username, string password )
@@ -20,13 +23,13 @@ namespace aspnet_guestbook.Application.Services.Implementations
 			var account = await _accountRepository.GetAccountAsync(username);
 			if(account == null)
 			{
-				return Result.Fail("Account doesn't exist");
+				return Result.Fail("Wrong Nickname or Password");
 			}
-			if (account.Password == password)
+			if (_hasher.VerifyPassword(password, account.PasswordHash))
 			{
 				return Result.Ok();
 			}
-			return Result.Fail("Wrong password");
+			return Result.Fail("Wrong Nickname or Password");
 		}
 
 		public async Task<Result> Registration ( string username, string password, string email, IFormFile? avatar = null )
@@ -38,7 +41,7 @@ namespace aspnet_guestbook.Application.Services.Implementations
 			var account = new Account
 			{
 				Username = username,
-				Password = password,
+				PasswordHash = _hasher.HashPassword(password),
 				Email = email,
 				AvatarPath = (avatar != null ? (await ImagePicker.SaveImage(avatar)) : ImagePicker.GetRandomDefaultAvatar()),
 			};

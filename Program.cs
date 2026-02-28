@@ -1,8 +1,5 @@
-using aspnet_guestbook.Application.Services.Implementations;
-using aspnet_guestbook.Application.Services.Interfaces;
+using aspnet_guestbook.Application.Services.ServiceProviderExtensions;
 using aspnet_guestbook.Infrastructure.Data;
-using aspnet_guestbook.Infrastructure.Repositories.Implementations;
-using aspnet_guestbook.Infrastructure.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace aspnet_guestbook
@@ -21,11 +18,8 @@ namespace aspnet_guestbook
 				options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
 			);
 
-			builder.Services.AddScoped<IAccountService, AccountService>();
-			builder.Services.AddScoped<IAccount, AccountRepository>();
-
-			builder.Services.AddScoped<IMessageService, MessageService>();
-			builder.Services.AddScoped<IMessage, MessageRepository>();
+			builder.Services.AddAccountService();
+			builder.Services.AddMessageService();
 
 			builder.Services.AddSession(options =>
 			{

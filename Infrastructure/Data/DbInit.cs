@@ -15,38 +15,38 @@ namespace aspnet_guestbook.Infrastructure.Data
 				{
 					new() {
 						Username = "CutoffSquire917",
-						Password = "pass1234",
+						PasswordHash = "5Up1V/aU0vpmdVaf4kTiCpm4kwxrf+lXAg9P/zovoW35Av6E55OsBbaWiwXuM5Em",
 						Email = "pushkin080109@gmail.com",
 						AvatarPath = "a1303660-c507-402d-8871-7847a3484525.jpg",
 					},
 					new()
 					{
 						Username = "PixelStorm",
-						Password = "storm2024",
+						PasswordHash = "BGModhPe24gk01m2Dfmi0PgDqJpNk3Ypuk6u1VMMd6oV2NCVZauUQpNkpo/I6hV0",
 						Email = "pixelstorm@gmail.com",
 					},
 					new()
 					{
 						Username = "LunaFox",
-						Password = "lunaPass88",
+						PasswordHash = "QUtrcFa2nVqamnQQZvAN9IwkJNKOz6SvAHi6hw6ytrw6rvNP3La/NufuNZUBlqaJ",
 						Email = "lunafox@gmail.com",
 					},
 					new()
 					{
 						Username = "CodeMaster",
-						Password = "code12345",
+						PasswordHash = "jhvgRdXcewOJwdb3suv86V3NqR2bVdTKhx9wRQkCqCYsMQBMVv3YURP1VkbaMXkv",
 						Email = "codemaster@gmail.com",
 					},
 					new()
 					{
 						Username = "NightWolf",
-						Password = "wolfNight9",
+						PasswordHash = "aQ46TYH2bh/1ZqS2SlaWAchm052Agsytopod6/YSgW4zFxOtI7sH+fwg4BhqNq6Q",
 						Email = "nightwolf@gmail.com",
 					},
 					new()
 					{
 						Username = "SunnyBee",
-						Password = "sunnyBee77",
+						PasswordHash = "tR0SCmjr1p6fDqa6M1erQJ1M/s2wYdFCp/1566ni9vGGkO4rwiPT4q9+mutNM/5y",
 						Email = "sunnybee@gmail.com",
 					}
 				};
@@ -130,5 +130,5 @@ namespace aspnet_guestbook.Infrastructure.Data
 			}
 		}
 
-    }
+	}
 }

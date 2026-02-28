@@ -10,10 +10,8 @@ namespace aspnet_guestbook.Domain.Entities
 
         public string Username { get; set; } = null!;
 
-		[DataType(DataType.Password)]
-		public string Password { get; set; } = null!;
+		public string PasswordHash { get; set; } = null!;
 
-		[DataType(DataType.EmailAddress)]
 		public string Email { get; set; } = null!;
 
 		public int ColorNumber { get; set; } = ColorPicker.GetRandomColorNumber();
